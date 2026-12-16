@@ -41,4 +41,9 @@ RUN curl -fsSL "https://github.com/mikefarah/yq/releases/download/${YQ_VERSION}/
       -o /usr/local/bin/yq \
  && chmod +x /usr/local/bin/yq
 
+# Upstream ships /home/runner as 777. Recent platformdirs refuses to create a
+# cache directory under a home that another user can write to, which breaks
+# tools such as pip-audit. Mode 755 keeps the home owned and writable by runner.
+RUN chmod 755 /home/runner
+
 USER 1001
