@@ -7,6 +7,7 @@
 #   libatomic1             -> pnpm's prebuilt binary needs libatomic.so.1
 #   docker compose plugin  -> the `docker compose` subcommand (compose smoke tests)
 #   yq (mikefarah)         -> YAML queries in workflow steps
+#   git-remote-gcrypt      -> `gcrypt::` git remotes (recall integration tests)
 #
 # arm64-only: the cluster nodes (and therefore the runners) are aarch64.
 ARG RUNNER_VERSION=2.338.0
@@ -24,6 +25,7 @@ RUN apt-get update \
       ca-certificates \
       curl \
       git \
+      git-remote-gcrypt \
       jq \
       libatomic1 \
       make \
