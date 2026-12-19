@@ -8,6 +8,7 @@ minimal image doesn't, so self-hosted lint/test jobs work:
 - `libatomic1` — pnpm's prebuilt binary needs `libatomic.so.1`
 - the `docker compose` CLI plugin — compose-based smoke tests
 - `yq` (mikefarah) — YAML queries in workflow steps
+- `git-remote-gcrypt` — `gcrypt::` git remotes (recall integration tests)
 
 `arm64`-only (the runners are aarch64). Built and published by the standard
 matrix (`publish.yml`) like every other image, to
